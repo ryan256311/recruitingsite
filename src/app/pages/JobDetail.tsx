@@ -90,15 +90,15 @@ export default function JobDetail({ job, type, relatedContents = [] }: JobDetail
           {/* Main Content - Right Side */}
           <div className="flex-1 py-8 px-[2.5%] flex gap-12 max-w-[1400px] mx-auto max-[1039px]:flex-col max-[1039px]:px-[80px] max-[1039px]:pb-[40px] max-[1039px]:border-b max-[1039px]:border-black/15 max-[539px]:px-[40px]">
             {/* Text Content */}
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               {/* Breadcrumb */}
               <nav className="mb-8 text-[14px] max-[539px]:text-[12px]" style={{ fontFamily: 'var(--font-noto), sans-serif' }}>
-                <ol className="flex items-center gap-2 text-gray-600">
+                <ol className="flex items-center gap-2 whitespace-nowrap text-gray-600">
                   <li><Link href="/" className="hover:text-[#0064c8]">TOP</Link></li>
                   <li>/</li>
                   <li><Link href={backLink} className="hover:text-[#0064c8]">{backLabel}</Link></li>
                   <li>/</li>
-                  <li className="text-[#313131] font-medium">{job.title}</li>
+                  <li className="text-[#313131] font-medium min-w-0 truncate">{job.title}</li>
                 </ol>
               </nav>
 

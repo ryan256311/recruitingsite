@@ -32,7 +32,7 @@ export default function ContentsDetail({ content, relatedContents }: ContentsDet
           {/* Text Content */}
           <div className="flex-1 min-w-0">
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 mb-8 flex-wrap text-[14px] max-[539px]:text-[12px]" style={{ fontFamily: 'var(--font-noto), sans-serif' }}>
+            <nav className="flex items-center gap-2 mb-8 whitespace-nowrap text-[14px] max-[539px]:text-[12px]" style={{ fontFamily: 'var(--font-noto), sans-serif' }}>
               <Link href="/" className="text-[#707070] hover:text-[#313131]">TOP</Link>
               <span className="text-[#707070]">/</span>
               <Link href="/contents" className="text-[#707070] hover:text-[#313131]">Contents</Link>
@@ -41,7 +41,7 @@ export default function ContentsDetail({ content, relatedContents }: ContentsDet
                 {content.categoryLabel}
               </Link>
               <span className="text-[#707070]">/</span>
-              <span className="text-[#313131]">{content.title}</span>
+              <span className="text-[#313131] min-w-0 truncate">{content.title}</span>
             </nav>
 
             {/* Category */}

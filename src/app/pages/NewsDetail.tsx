@@ -23,12 +23,12 @@ export default function NewsDetail({ news }: NewsDetailProps) {
 
         <div className="max-w-[1180px] mx-auto px-8 pt-8">
           {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 mb-8 text-[14px] max-[539px]:text-[12px]" style={{ fontFamily: 'var(--font-noto), sans-serif' }}>
+          <nav className="flex items-center gap-2 mb-8 whitespace-nowrap text-[14px] max-[539px]:text-[12px]" style={{ fontFamily: 'var(--font-noto), sans-serif' }}>
             <Link href="/" className="text-[#707070] hover:text-[#313131]">TOP</Link>
             <span className="text-[#707070]">/</span>
             <Link href="/news" className="text-[#707070] hover:text-[#313131]">お知らせ</Link>
             <span className="text-[#707070]">/</span>
-            <span className="text-[#313131]">{news.title}</span>
+            <span className="text-[#313131] min-w-0 truncate">{news.title}</span>
           </nav>
 
           {/* Date & Category */}
