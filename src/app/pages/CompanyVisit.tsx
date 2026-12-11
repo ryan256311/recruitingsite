@@ -24,10 +24,10 @@ export default function CompanyVisit() {
         <div className="max-w-[1180px] mx-auto px-8 pt-8">
           {/* Breadcrumb */}
           <nav className="mb-8 text-[14px] max-[539px]:text-[12px]" style={{ fontFamily: 'var(--font-noto), sans-serif' }}>
-            <ol className="flex items-center gap-2 text-gray-600">
+            <ol className="flex items-center gap-2 whitespace-nowrap text-gray-600">
               <li><Link href="/" className="hover:text-[#0064c8]">TOP</Link></li>
               <li>/</li>
-              <li className="text-[#313131] font-medium">会社見学</li>
+              <li className="text-[#313131] font-medium min-w-0 truncate">会社見学</li>
             </ol>
           </nav>
 
