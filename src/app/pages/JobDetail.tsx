@@ -88,7 +88,7 @@ export default function JobDetail({ job, type, relatedContents = [] }: JobDetail
           </div>
 
           {/* Main Content - Right Side */}
-          <div className="flex-1 py-8 flex gap-12 max-w-[1400px] mx-auto max-[1039px]:flex-col max-[1039px]:px-[80px] max-[1039px]:pb-[40px] max-[1039px]:border-b max-[1039px]:border-black/15 max-[539px]:px-[40px]">
+          <div className="flex-1 py-8 px-[2.5%] flex gap-12 max-w-[1400px] mx-auto max-[1039px]:flex-col max-[1039px]:px-[80px] max-[1039px]:pb-[40px] max-[1039px]:border-b max-[1039px]:border-black/15 max-[539px]:px-[40px]">
             {/* Text Content */}
             <div className="flex-1">
               {/* Breadcrumb */}
@@ -104,10 +104,10 @@ export default function JobDetail({ job, type, relatedContents = [] }: JobDetail
 
               {/* Title & Badge */}
               <div className="flex items-start gap-6 mb-6">
-                <h1 className="text-h1 tracking-[1.92px] max-[1039px]:!text-[40px] max-[539px]:!text-[32px]">
+                <h1 className="text-h1 tracking-[1.92px] !text-[42px] max-[1039px]:!text-[40px] max-[539px]:!text-[32px]">
                   {job.title}
                 </h1>
-                <span className={`${badgeColor} text-white text-sm px-4 py-2 rounded-full mt-3`} style={{ fontFamily: 'var(--font-noto), sans-serif' }}>
+                <span className={`${badgeColor} text-white text-sm px-4 py-2 rounded-full mt-3 whitespace-nowrap shrink-0`} style={{ fontFamily: 'var(--font-noto), sans-serif' }}>
                   {badgeLabel}
                 </span>
               </div>

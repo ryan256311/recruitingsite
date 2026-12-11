@@ -27,78 +27,72 @@ export default function ContentsDetail({ content, relatedContents }: ContentsDet
           <code className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>{`<article class="contents-detail">`}</code>
         </div>
 
-        <div className="max-w-[1180px] mx-auto px-8 pt-8">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 mb-8 flex-wrap" style={{ fontFamily: 'var(--font-noto), sans-serif', fontSize: '14px' }}>
-            <Link href="/" className="text-[#707070] hover:text-[#313131]">TOP</Link>
-            <span className="text-[#707070]">/</span>
-            <Link href="/contents" className="text-[#707070] hover:text-[#313131]">Contents</Link>
-            <span className="text-[#707070]">/</span>
-            <Link href={`/contents?category=${content.category}`} className="text-[#707070] hover:text-[#313131]">
-              {content.categoryLabel}
-            </Link>
-            <span className="text-[#707070]">/</span>
-            <span className="text-[#313131]">{content.title}</span>
-          </nav>
+        {/* 求人詳細と同じく、PCはタイトル左・サムネ右の横並び、タブレット以下は縦積み */}
+        <div className="max-w-[1180px] mx-auto px-8 pt-8 flex gap-12 max-[1039px]:flex-col">
+          {/* Text Content */}
+          <div className="flex-1 min-w-0">
+            {/* Breadcrumb */}
+            <nav className="flex items-center gap-2 mb-8 flex-wrap" style={{ fontFamily: 'var(--font-noto), sans-serif', fontSize: '14px' }}>
+              <Link href="/" className="text-[#707070] hover:text-[#313131]">TOP</Link>
+              <span className="text-[#707070]">/</span>
+              <Link href="/contents" className="text-[#707070] hover:text-[#313131]">Contents</Link>
+              <span className="text-[#707070]">/</span>
+              <Link href={`/contents?category=${content.category}`} className="text-[#707070] hover:text-[#313131]">
+                {content.categoryLabel}
+              </Link>
+              <span className="text-[#707070]">/</span>
+              <span className="text-[#313131]">{content.title}</span>
+            </nav>
 
-          {/* Category */}
-          <div className="mb-4 flex items-center gap-2">
-            <div className="w-4 h-4 rounded-full" style={{ backgroundColor: getCategoryColor(content.category) }}></div>
-            <span className="text-sm font-medium" style={{ fontFamily: 'var(--font-noto), sans-serif', color: '#313131' }}>
-              {content.categoryLabel}
-            </span>
-          </div>
-
-          {/* Title */}
-          <h1 className="text-h1 tracking-[1.92px] mb-4 max-[1039px]:!text-[40px] max-[539px]:!text-[32px]">
-            {content.title}
-          </h1>
-
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2">
-            {content.tags.map((tag) => (
-              <span
-                key={tag}
-                className="border border-[#707070] text-[#707070] text-xs px-3 py-1 rounded-full"
-                style={{ fontFamily: 'var(--font-noto), sans-serif' }}
-              >
-                #{tag}
+            {/* Category */}
+            <div className="mb-4 flex items-center gap-2">
+              <div className="w-4 h-4 rounded-full" style={{ backgroundColor: getCategoryColor(content.category) }}></div>
+              <span className="text-sm font-medium" style={{ fontFamily: 'var(--font-noto), sans-serif', color: '#313131' }}>
+                {content.categoryLabel}
               </span>
-            ))}
+            </div>
+
+            {/* Title */}
+            <h1 className="text-h1 tracking-[1.92px] mb-4 !text-[42px] max-[1039px]:!text-[40px] max-[539px]:!text-[32px]">
+              {content.title}
+            </h1>
+
+            {/* Tags */}
+            <div className="flex flex-wrap gap-2">
+              {content.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="border border-[#707070] text-[#707070] text-xs px-3 py-1 rounded-full"
+                  style={{ fontFamily: 'var(--font-noto), sans-serif' }}
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
           </div>
+
+          {/* Thumbnail (写真があれば表示、無ければプレースホルダー)。
+              会社見学会の記事は専用レイアウト側に写真があるため出さない */}
+          {!isCompanyVisitArticle && (
+            <div className="relative w-[40%] shrink-0 self-start aspect-[16/9] bg-gray-200 rounded-2xl overflow-hidden max-[1039px]:w-full">
+              <div className="absolute inset-0 flex items-center justify-center text-[#707070]">
+                <svg className="w-20 h-20 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <ContentPhoto src={content.image} alt={content.title} sizes="(max-width: 1039px) 100vw, 480px" />
+            </div>
+          )}
         </div>
       </section>
 
       {isCompanyVisitArticle ? (
         <CompanyVisitArticle />
       ) : (
-       <>
-      {/* ===== Featured Image Section (02) ===== */}
-      <section className="relative py-12 border-b border-black/15">
-        <div className="absolute top-[6px] left-[14px] max-[539px]:top-0 max-[539px]:left-[6px]">
-          <span className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>02</span>
-        </div>
-        <div className="absolute top-[6px] left-[54px] max-[539px]:top-0 max-[539px]:left-[30px]">
-          <code className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>{`<section class="featured-image">`}</code>
-        </div>
-
-        <div className="max-w-[900px] mx-auto px-8">
-          {/* Featured image (写真があれば表示、無ければプレースホルダー) */}
-          <div className="aspect-[16/9] bg-gray-200 rounded-2xl relative overflow-hidden">
-            <div className="absolute inset-0 flex items-center justify-center text-[#707070]">
-              <svg className="w-20 h-20 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <ContentPhoto src={content.image} alt={content.title} />
-          </div>
-        </div>
-      </section>
-
-      {/* ===== Content Section (03) ===== */}
+      /* ===== Content Section (02) ===== */
       <section className="relative py-24 border-b border-black/15">
         <div className="absolute top-[6px] left-[14px] max-[539px]:top-0 max-[539px]:left-[6px]">
-          <span className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>03</span>
+          <span className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>02</span>
         </div>
         <div className="absolute top-[6px] left-[54px] max-[539px]:top-0 max-[539px]:left-[30px]">
           <code className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>{`<section class="content">`}</code>
@@ -108,14 +102,13 @@ export default function ContentsDetail({ content, relatedContents }: ContentsDet
           <CmsBody html={content.content} />
         </div>
       </section>
-       </>
       )}
 
-      {/* ===== Related Contents Section (04) ===== */}
+      {/* ===== Related Contents Section (03) ===== */}
       {relatedContents.length > 0 && (
         <section className="relative py-24 border-b border-black/15">
           <div className="absolute top-[6px] left-[14px] max-[539px]:top-0 max-[539px]:left-[6px]">
-            <span className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>04</span>
+            <span className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>03</span>
           </div>
           <div className="absolute top-[6px] left-[54px] max-[539px]:top-0 max-[539px]:left-[30px]">
             <code className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>{`<section class="related">`}</code>
@@ -162,10 +155,10 @@ export default function ContentsDetail({ content, relatedContents }: ContentsDet
         </section>
       )}
 
-      {/* ===== Back Button Section (05) ===== */}
+      {/* ===== Back Button Section (04) ===== */}
       <section className="relative py-16 border-b border-black/15">
         <div className="absolute top-[6px] left-[14px] max-[539px]:top-0 max-[539px]:left-[6px]">
-          <span className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>{relatedContents.length > 0 ? '05' : '04'}</span>
+          <span className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>{relatedContents.length > 0 ? '04' : '03'}</span>
         </div>
         <div className="absolute top-[6px] left-[54px] max-[539px]:top-0 max-[539px]:left-[30px]">
           <code className="text-[#313131]" style={{ fontFamily: 'Verdana, sans-serif', fontSize: 'var(--marker-font-size)' }}>{`<section class="navigation">`}</code>
