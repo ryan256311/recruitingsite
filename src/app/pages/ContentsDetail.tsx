@@ -28,11 +28,11 @@ export default function ContentsDetail({ content, relatedContents }: ContentsDet
         </div>
 
         {/* 求人詳細と同じく、PCはタイトル左・サムネ右の横並び、タブレット以下は縦積み */}
-        <div className="max-w-[1180px] mx-auto px-8 pt-8 flex gap-12 max-[1039px]:flex-col">
+        <div className="max-w-[1180px] mx-auto px-8 pt-16 flex gap-12 max-[1039px]:flex-col max-[1039px]:pt-12 max-[539px]:pt-10">
           {/* Text Content */}
           <div className="flex-1 min-w-0">
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 mb-8 flex-wrap" style={{ fontFamily: 'var(--font-noto), sans-serif', fontSize: '14px' }}>
+            <nav className="flex items-center gap-2 mb-8 flex-wrap text-[14px] max-[539px]:text-[12px]" style={{ fontFamily: 'var(--font-noto), sans-serif' }}>
               <Link href="/" className="text-[#707070] hover:text-[#313131]">TOP</Link>
               <span className="text-[#707070]">/</span>
               <Link href="/contents" className="text-[#707070] hover:text-[#313131]">Contents</Link>

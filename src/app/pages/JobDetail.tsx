@@ -92,7 +92,7 @@ export default function JobDetail({ job, type, relatedContents = [] }: JobDetail
             {/* Text Content */}
             <div className="flex-1">
               {/* Breadcrumb */}
-              <nav className="mb-8" style={{ fontFamily: 'var(--font-noto), sans-serif', fontSize: '14px' }}>
+              <nav className="mb-8 text-[14px] max-[539px]:text-[12px]" style={{ fontFamily: 'var(--font-noto), sans-serif' }}>
                 <ol className="flex items-center gap-2 text-gray-600">
                   <li><Link href="/" className="hover:text-[#0064c8]">TOP</Link></li>
                   <li>/</li>
